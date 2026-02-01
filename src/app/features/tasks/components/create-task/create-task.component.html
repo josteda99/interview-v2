@@ -1,0 +1,13 @@
+<h1 class="text-center">Create Task</h1>
+<form class="m-8" action="submit" [formGroup]="taskForm" (ngSubmit)="createTask()">
+  <input type="text" name="title" id="title_txt" formControlName="title" />
+  <select name="priority" id="priority_slc" formControlName="priority">
+    <option [value]="Priority.LOW">Low</option>
+    <option [value]="Priority.MEDIUM">Medium</option>
+    <option [value]="Priority.HIGH">High</option>
+  </select>
+  <button type="submit">Create Task</button>
+  @if (taskForm.controls.title.invalid && taskForm.controls.title.touched) {
+    <p style="color: red">title is required</p>
+  }
+</form>

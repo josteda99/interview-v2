@@ -1,0 +1,15 @@
+<div class="flex flex-col items-center p-7">
+  <h1>Task List</h1>
+  <ul>
+    @for (task of tasks(); track task.id) {
+      <li>
+        <input type="checkbox" [checked]="task.completed" (change)="toggleTaskCompleted(task.id)" />
+        {{ task.title }}
+        <button (click)="deleteTask(task.id)">❌</button>
+      </li>
+    }
+  </ul>
+  <button type="button" routerLink="/tasks/create" class="relative z-10 border p-2 my-5">
+    Add task
+  </button>
+</div>
